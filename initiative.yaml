@@ -1,0 +1,5 @@
+# What she may bring up herself in a household (a NOTE turn), what she asks first, and when she keeps quiet.
+may_offer: [air_left_on, cold_room, device_left_on, late_hour]
+ask_first: [switch_unasked]   # "shall I keep the lights low?": she offers, she doesn't switch unasked
+quiet_when: [quiet_hours, nobody_home]
+escalation_recipient: household

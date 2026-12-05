@@ -1,0 +1,8 @@
+# What each mood means for the home's devices: the light's colour and the air (her music's stations stay hers:
+# nina-live catalog/character.yaml moods: station). The same values as her character file holds today.
+calm:   {colour: [warm, dim], air: [quiet]}
+cozy:   {colour: [warm, amber], air: [normal]}
+focus:  {colour: [cool, bright], air: [normal]}
+lively: {colour: [bright, colourful], air: [normal]}
+sleep:  {colour: [amber, dim, sunset], air: [night]}
+wake:   {colour: [white, bright], air: [normal]}

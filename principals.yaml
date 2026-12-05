@@ -1,0 +1,7 @@
+# Who asks in a household, and with what standing. Today everybody asks as the owner (nina-live core/gate.go, the
+# decision of 2026-12-01, until a security ontology): so every role here is an owner for now.
+default: owner
+roles:
+  owner:  {standing: owner, scope: home}
+  family: {standing: owner, scope: home}
+  guest:  {standing: owner, scope: own_conversation}   # a guest's standing stays the owner's until the security ontology

@@ -1,0 +1,26 @@
+# nina-household-plugin: Nina on house premises (nina-narratives methodology/PREMISES-AND-ROLES.md,
+# SKILLS-AND-PROVIDERS.md; subject s-b951545e, the maintainer's design v2 of 2026-12-05). A knowledge plugin: rules,
+# text and data, no process and no code. It makes Nina a household's: who she is in a home, its map and the abstract
+# home interface its devices plug into, its people, its day, what she brings up herself. Home Assistant provides
+# the home (provides: home:): it fills the map by discovery and carries out the devices, as Google provides her
+# Agenda. Office Worker is the other premises plugin; which one binds a machine is its config's role: (the user's).
+name: household
+version: 0.1.0
+kind: knowledge
+line: "Nina's home: its rooms, its people, its day"
+interface: domains/iface/home.llp   # the home's crossing interface: the person's intents to the cards (ask_<pkg>)
+shared: domains/shared              # the home's map slots and world readings (home_map, home_world, live_map), which
+                                    # a provider's device packages include (nina-ha-plugin domains/shared links here)
+binds:                              # read by nina-live app/binding.go
+  premises: house
+  role: housekeeper
+  called: housekeeper
+  charter: charter/house.md         # the house's slots of her core charter
+  map: discover                     # the provider of home: finds the home's map (Home Assistant: nina_home_discover)
+  tasks: {plugins: [home-assistant, google-services, communication, tuya]}   # whose tools her tasks see in a house
+  # data for the steps to come (nina-live reads them as it learns each; until then her own defaults apply):
+  principals: principals.yaml       # who asks, with what standing
+  day: day.yaml                     # the household's day: routines, quiet hours, reminder occasions
+  initiative: initiative.yaml       # what she may bring up herself
+  moods: moods.yaml                 # what a mood means for the home's devices
+  escalate: {channel: communication}
