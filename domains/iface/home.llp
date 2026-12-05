@@ -1,9 +1,8 @@
-% home — the home's crossing preds: the person's intents to the cards, through the director (ask_<pkg>). A scene's
-% wishes are no longer crossings: the scenes package concludes the home's mode and mood into the world, which every
-% package reads as a level (shared/home_world.llp; nina-live's redesign, step 3). Declaration only.
+% home — the home's crossing preds. The scenes package concludes mode and mood into the world.
+% The lighting sweep crosses through the director with its exception, if there is one.
 catalog home_iface 1.
 provenance text "the home's crossing preds: a scene's wish to the lights, the air and the media" "2026-11-24".
-types (scene).
+types (scene room light).
 
 namespace home_iface produce (dyn).
 
@@ -22,3 +21,7 @@ pred ask_habits : home_iface.
 pred ask_glow : home_iface.
 pred ask_temperament : home_iface.
 pred ask_escalate : home_iface.
+
+% rx and lx mean no room and no light exception. At most one is a named role.
+pred scene_light_scope(scene, room, light) : home_iface.
+pred apply_light_scope(scene, room, light) : home_iface.
