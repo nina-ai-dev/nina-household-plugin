@@ -22,6 +22,7 @@ pred ask_glow : home_iface.
 pred ask_temperament : home_iface.
 pred ask_escalate : home_iface.
 pred ask_routines : home_iface.
+pred ask_told : home_iface.
 
 % rx and lx mean no room and no light exception. At most one is a named role.
 pred scene_light_scope(scene, room, light) : home_iface.
