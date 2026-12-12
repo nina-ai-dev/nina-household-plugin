@@ -7,6 +7,7 @@
 name: household
 version: 0.1.0
 kind: knowledge
+category: skills/home
 line: "Nina's home: its rooms, its people, its day"
 interface: domains/iface/home.llp   # the home's crossing interface: the person's intents to the cards (ask_<pkg>)
 shared: domains/shared              # the home's map slots and world readings (home_map, home_world, live_map), which
