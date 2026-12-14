@@ -5,7 +5,7 @@
 # the home (provides: home:): it fills the map by discovery and carries out the devices, as Google provides her
 # Agenda. Office Worker is the other premises plugin; which one binds a machine is its config's role: (the user's).
 name: household
-version: 0.1.2
+version: 0.1.3
 kind: knowledge
 category: skills/home
 line: "Nina's home: its rooms, its people, its day"

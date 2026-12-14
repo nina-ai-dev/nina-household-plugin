@@ -1,7 +1,8 @@
 # The household's day. routines: the home turns to a mood each day at these times (the world's schedule; each firing
-# asks the scenes). Quiet hours run from sleep to wake. Reminder occasions: what a timer may wait for.
+# asks the scenes). Quiet hours: 03:00 to 08:00 (the user, 2026-12-15; before, sleep to wake). Reminder occasions: what a
+# timer may wait for.
 routines:
   sleep: "22:00"
   wake: "07:00"
-quiet: {from: sleep, to: wake}
+quiet: {from: "03:00", to: "08:00"}
 occasions: [leaving, bedtime, coming_back]
