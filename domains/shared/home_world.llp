@@ -104,6 +104,7 @@ pred power(power_level, ventilator) : home.
 
 % events: the host asserts each for one beat, on the edge it names
 pred entered(room) : home.        % the room became occupied
-pred left_home : home.            % someone_home -> nobody_home
-pred came_home : home.            % nobody_home -> someone_home
-pred dawn : home.                 % the sun rose
+% the home's own edges, one predicate over the edge (the lifting audit: left_home ~ came_home ~ dawn were one notion
+% written three times): left_home, someone_home -> nobody_home; came_home, nobody_home -> someone_home; dawn, the sun rose
+type home_change {left_home came_home dawn}.
+pred home_edge(home_change) : home.
