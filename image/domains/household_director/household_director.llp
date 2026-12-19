@@ -103,8 +103,3 @@ stage act {
 #init age_of(escalate,a0) 1
 #init age_of(routines,a0) 1
 #init age_of(told,a0) 1
-
-% Studio appointment, V02-C01-S1.
-type studio_role {community_organizer}.
-bwd serves_as(studio_role).
-serves_as(community_organizer).

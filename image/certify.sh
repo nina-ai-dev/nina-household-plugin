@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # certify.sh: the household image's certification: the persona's units it reuses checked byte-equal with nina-narratives',
-# its image built and compared with image.golden, Volume II's twelve chapter fixtures through nina-narratives' SITL
-# (NINA_NARRATIVES: its checkout; METISC: the pinned compiler), then the premises' own scenarios (scenarios/premises:
+# its image built and compared with image.golden, her personality's cognition units checked byte-equal with
+# nina-narratives' workspaces/personality (NINA_NARRATIVES: its checkout; METISC: the pinned compiler), then the premises' own scenarios (scenarios/premises:
 # the radio, each utterance with the card it must reach; arrival, each occasion with what her rules say).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -38,10 +38,17 @@ grep -Fx -f <(grep -v '^#' domains/image.golden | awk 'NF {print "image househol
 built=$(grep -o 'image household v-[0-9a-f]*' <<<"$report" | sed 's/image household v-//')
 shipped=$(git ls-files domains/build | sed -n 's#^domains/build/household\.image\.v-\([0-9a-f]*\)/.*#\1#p' | sort -u)
 [ "$shipped" = "$built" ] || { echo "certify: built household.image.v-$built, but this plugin ships '${shipped:-none}': git add domains/build/household.image.v-$built (and its .gitignore line), git rm the other" >&2; exit 1; }
-fixtures=(scenarios/cognition/office-*.yaml)
-test "${#fixtures[@]}" -eq 12
-for fixture in "${fixtures[@]}"; do
-  "$NINA_NARRATIVES/sitl/run.sh" "$PWD/$fixture"
+# Her cognition is her personality's (the user, 2026-12-19: "Unify them"): its units byte-equal with nina-narratives'
+# workspaces/personality, where the catalog's certification runs them and nina-live's core tests the reminders on it
+# (TestTheCognitionBringsUpWhatShesKeeping; NINA_TEST_LIVE at this domains/ runs it on this image). Until then the
+# office's Volume II cognition, whose tasks were named, not nina-live's slots: keep_in_mind was never brought up here.
+personality="$NINA_NARRATIVES/workspaces/personality/domains"
+for unit in situations commitments attention social curiosity self_model persona; do
+  diff -rq "domains/$unit" "$personality/$unit" >/dev/null || { echo "certify: domains/$unit differs from her personality's ($personality/$unit): copy it again" >&2; exit 1; }
+done
+for unit in attention_domain.llp commitments_domain.llp curiosity_domain.llp persona_domain.llp self_model_domain.llp \
+            situations_domain.llp social_domain.llp interfaces/world/conversation.llp; do
+  cmp -s "domains/$unit" "$personality/$unit" || { echo "certify: domains/$unit differs from her personality's ($personality/$unit): copy it again" >&2; exit 1; }
 done
 runs=$(mktemp -d)
 for scenario in scenarios/premises/*.yaml; do

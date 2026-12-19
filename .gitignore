@@ -5,5 +5,5 @@ __pycache__/
 /image/.metis/
 image/domains/build/*
 !image/domains/build/household.build
-!image/domains/build/household.image.v-e10037190933/
+!image/domains/build/household.image.v-42e700f54fa3/
 domains/*/build/

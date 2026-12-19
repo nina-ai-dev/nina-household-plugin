@@ -4,7 +4,7 @@
 # device rules, its day, what she brings up herself. It binds her to no place and gives her no role: the same Nina,
 # with one more skill.
 name: household
-version: 0.3.0
+version: 0.3.1
 kind: knowledge
 category: skills/home
 targets: [host, android]   # the devices it is deployed on (nina-live market/targets.go): computers and Android

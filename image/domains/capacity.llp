@@ -1,13 +1,16 @@
 catalog household_capacity 1.
-type task {visit lunch exhibit book_exchange cake_display}.
+% the household's capacity: the home's map and her personality's cognition under one director. The cognition's types
+% are her personality's (nina-personality-plugin capacity.llp), its tasks slots (k1..k8): a slot's words are the host's
+% ledger (nina-live cognition), so keep_in_mind's reminders are the same here as with her personality alone.
+type task {k1 k2 k3 k4 k5 k6 k7 k8}.
 include "shared/home_map.llp".   % the home's map and the members (the domain type): the household's, with her personality's members
 type plan {original simple}.
-type channel {hall studio sorina_dm doru_dm}.
-type encounter {hall_visit second_visit}.
-type message {box_question other_thread}.
-type participant {mara sorina doru radu andrei ana victor ioana}.
-type slot {original_slot new_slot}.
-type reference {silver_model charging_article}.
-type source_record {syndicated_copy original_announcement}.
-type asset {red_model cabinet_fallback family_photo cake_photo cabinet_photo}.
-type contribution {designer organiser}.
+type channel {hall direct group}.
+type encounter {home_visit}.
+type message {home_question}.
+type participant {resident visitor}.
+type slot {first_slot revised_slot}.
+type reference {public_link nina_simone}.
+type source_record {local_report original_report}.
+type asset {personal_photo}.
+type contribution {contributor}.
