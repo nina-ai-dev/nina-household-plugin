@@ -10,6 +10,12 @@ kind: knowledge
 category: skills/home
 targets: [host, android]   # the devices it is deployed on (nina-live market/targets.go): computers and Android
 line: "Nina's home: its rooms, its people, its day"
+domains: [air, comfort, scenes]   # domains/<pkg>: how she behaves with a home's ventilation, a room's comfort and its
+                                  # scenes, whichever plugin provides the devices (Home Assistant, Tuya, Prana); Metis
+                                  # packages, their images in domains/images.golden (from nina-ha-plugin, 2026-12-19)
+composed_in:                      # where its packages are composed and certified with the persona (nina-narratives)
+  - devices                       # the home's composition (image.golden)
+  - workspaces/live/domains       # Nina live
 interface: domains/iface/home.llp   # the home's crossing interface: the person's intents to the cards (ask_<pkg>)
 shared: domains/shared              # the home's map slots and world readings (home_map, home_world, live_map), which
                                     # a provider's device packages include (nina-ha-plugin domains/shared links here)
