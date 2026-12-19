@@ -1,0 +1,85 @@
+% Music: internet radio on MPD (through Home Assistant): the taste's lifted rules
+% (../taste_domain.llp) instanced over the genres, and what is the music's own.
+%
+% The person's taste is the semantic world's (semworld taste): every station Nina has played is an
+% item with free tags (its genre, the directory's tags, the person's own words once kept), and the
+% person's kept and skipped are evidence for that station at that time of day; the home's character
+% leans before the person has said anything (catalog/character.yaml). The host reads it: the
+% favourite now, something else, something never tried (the base's favourite, runner_up, explore,
+% untasted, last_here), and binds each genre to its station.
+%
+% The music's own: a genre asked by name (or the person's own words: gx, the host's search over
+% the taste, then the directory); the volume (while the person and she talk, her host pauses the radio: the dialogue's
+% hush, nina-live music/hush.go; no rule of the floor here any more);
+% a scene's wish from the director (night fades it to a whisper, away stops it).
+catalog music 1.
+provenance text "music: radio on MPD, the taste's lifted rules over genres; by name or the person's words; paused by her host while the person and she talk" "2026-11-24".
+layers (dyn).
+stages (serve).
+include "../shared/home_world.llp".
+include "../iface/home.llp".
+include "../shared/offers.llp".   % the genres (gx: the person's own words)
+include "../taste_domain.llp".
+include "../output_domain.llp".   % a genre by name, louder and softer: an output's, lifted
+include "../output_mood.llp".     % on with the home's mood, and changing with it
+
+pred whisper : home.
+pred video_started : home.             % the host: a video with its sound began on one of her screens
+pred video_ended : home.               % ... and none plays with its sound any more
+pred audible : home.                   % the radio is heard (no video over it)
+pred hushed : home.                    % ... or waits, paused, for the video to end
+pred hush : home.                      % the host: pause the radio
+pred back : home.                      % the host: the radio again where it paused
+pred silent : home.                    % the host: no player on this machine. It puts silent where idle stood, and idle back
+                                       % when there is one: no rule that plays fires without idle or on
+
+stage serve {
+
+  % ── no player on this machine (nina-home, 2026-12-09: "I switch to jazz (Anon.FM)", and nothing played): said so,
+  % and no station is named over silence ──
+  %% There is no music player on this machine, so no music can play here. (A player is named in her settings: music.mpd.)
+  play_mute [dyn] : cmd_take(O) * $silent -o no.
+  %% There is no music player on this machine, so no music can play here. (A player is named in her settings: music.mpd.)
+  something_mute [dyn] : cmd_something * $silent -o no.
+  %% There is no music player on this machine, so no music can play here. (A player is named in her settings: music.mpd.)
+  again_mute [dyn] : cmd_again * $silent -o no.
+  %% There is no music player on this machine, so no music can play here. (A player is named in her settings: music.mpd.)
+  off_mute [dyn] : cmd_off * $silent -o no.
+  %% There is no music player on this machine, so no music can play here. (A player is named in her settings: music.mpd.)
+  step_mute [dyn] : cmd_step(S) * $silent -o no.
+  %% A video is playing; there is no radio here to pause.
+  yield_mute [dyn] : video_started * $silent -o ().
+
+  % ── one sound at a time: a video with its sound pauses the radio, its end brings it back (the user, 2026-11-29) ──
+  % a station asked for while the video plays is the person's latest choice: the host closes the video, its end
+  % comes, and resume finds the new station playing
+  %% A video is playing: I pause the radio until it ends.
+  yield [dyn] : video_started * $active(O) * $on * audible -o hushed * hush.
+  %% A video is playing; no radio to pause.
+  yield_none [dyn] : video_started * $idle -o ().
+  %% Another video; the radio already waits.
+  yield_again [dyn] : video_started * $hushed -o ().
+  %% The video is over: the radio again.
+  resume [dyn] : video_ended * $active(O) * $on * hushed -o audible * back.
+  %% The video is over; the radio was turned off meanwhile.
+  resume_none [dyn] : video_ended * $idle * hushed -o audible.
+  %% The video is over; no radio waited.
+  resume_free [dyn] : video_ended * $audible -o ().
+
+  % ── the home's mode, a level of the world, swept once per change (swept) ──
+  %% Good night: the music fades to a whisper.
+  night [dyn] : $home_mode(yes, night) * swept(M) * other(M, night) * $active(O) * $on -o swept(night) * whisper.
+  %% Good night; the music was not playing.
+  night_idle [dyn] : $home_mode(yes, night) * swept(M) * other(M, night) * $idle -o swept(night).
+  %% Everyone is out: I stop the music.
+  away [dyn] : $home_mode(yes, away) * swept(M) * other(M, away) * active(O) * on -o swept(away) * idle * release.
+  %% Everyone is out; the music was not playing.
+  away_idle [dyn] : $home_mode(yes, away) * swept(M) * other(M, away) * $idle -o swept(away).
+  %% Welcome back: the music stays as it is.
+  scene_home [dyn] : $home_mode(yes, home) * swept(M) * other(M, home) -o swept(home).
+}
+
+#init idle 1
+#init audible 1
+#init swept(home) 1
+#init moodseen(none) 1

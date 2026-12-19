@@ -1,0 +1,12 @@
+# The office on top of the home (the maintainer, 2026-12-09): the home's packages (the household's interface and map,
+# the providers' device cards, her own cards) and the office's members under one director. Sensing and devices are
+# the home's skills here as in a house; the office adds who she is in a studio.
+name: office
+capacity: shared/home_map.llp
+interfaces: [iface/home.llp, interfaces/members/reminders.llp, interfaces/members/research.llp]
+specialists: [devices, air, comfort, scenes, timers, agenda, music, habits, glow, temperament, escalate, routines, told, situations, commitments, attention, social, curiosity, self_model, persona]
+direct: office_director
+planner: attention
+response: 2
+world: {out: [ask_devices, ask_air, ask_comfort, ask_scenes, ask_timers, ask_agenda, ask_music, ask_habits, ask_glow, ask_temperament, ask_escalate, ask_routines, ask_told], in: []}   # from outside: the person
+person: [ask_devices, ask_air, ask_comfort, ask_scenes, ask_timers, ask_agenda, ask_music, ask_habits, ask_glow, ask_temperament, ask_escalate, ask_routines, ask_told]   # those of world.out that are the person

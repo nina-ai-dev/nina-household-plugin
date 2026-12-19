@@ -1,2 +1,9 @@
 __pycache__/
 .pytest_cache/
+# the image is shipped built (image/domains/build/office.image.v-<image.golden>): a machine running nina-core has no
+# compiler, and the marketplace installs this repository as it is. Other builds are not.
+/image/.metis/
+image/domains/build/*
+!image/domains/build/office.build
+!image/domains/build/office.image.v-3e491305c18f/
+domains/*/build/

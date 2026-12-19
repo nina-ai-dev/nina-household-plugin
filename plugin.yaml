@@ -1,15 +1,14 @@
-# nina-household-plugin: Nina on house premises (nina-narratives methodology/PREMISES-AND-ROLES.md,
-# SKILLS-AND-PROVIDERS.md; subject s-b951545e, the maintainer's design v2 of 2026-12-05). A knowledge plugin: rules,
-# text and data, no process and no code. It makes Nina a household's: who she is in a home, its map and the abstract
-# home interface its devices plug into, its people, its day, what she brings up herself. Home Assistant provides
-# the home (provides: home:): it fills the map by discovery and carries out the devices, as Google provides her
-# Agenda. Office Worker is the other premises plugin; which one binds a machine is its config's role: (the user's).
+# nina-household-plugin: how Nina keeps a home (nina-narratives methodology/PREMISES-AND-ROLES.md, "One Nina, many
+# skills"). A knowledge plugin: rules, text and data, no process and no code. A home is its rooms and devices, found
+# by the plugins that provide them (Home Assistant, Tuya, Prana); the household is how she behaves with them: its
+# device rules, its day, what she brings up herself. It binds her to no place and gives her no role: the same Nina,
+# with one more skill.
 name: household
-version: 0.2.0
+version: 0.3.0
 kind: knowledge
 category: skills/home
 targets: [host, android]   # the devices it is deployed on (nina-live market/targets.go): computers and Android
-line: "Nina's home: its rooms, its people, its day"
+line: "How Nina keeps a home: its devices, its rooms, its day"
 domains: [air, comfort, scenes]   # domains/<pkg>: how she behaves with a home's ventilation, a room's comfort and its
                                   # scenes, whichever plugin provides the devices (Home Assistant, Tuya, Prana); Metis
                                   # packages, their images in domains/images.golden (from nina-ha-plugin, 2026-12-19)
@@ -19,7 +18,15 @@ composed_in:                      # where its packages are composed and certifie
 interface: domains/iface/home.llp   # the home's crossing interface: the person's intents to the cards (ask_<pkg>)
 shared: domains/shared              # the home's map slots and world readings (home_map, home_world, live_map), which
                                     # a provider's device packages include (nina-ha-plugin domains/shared links here)
-binds:                              # read by nina-live app/binding.go
+skill:                              # read by nina-live app/binding.go: of the installed plugins that bring an image,
+  composition: image/domains/composition.yaml   # the widest runs. This one: the home's members (devices, air, comfort,
+                                    # scenes, agenda, glow, routines, told) with her own and her personality's, twenty
+                                    # in all, shipped built (image/domains/build) and certified (image/certify.sh)
+  day: day.yaml                     # the household's day: routines, quiet hours, reminder occasions
+  initiative: initiative.yaml       # what she may bring up herself (data for a step to come)
+binds:                              # read only by a nina-core from before skill: (0.7 and older), which knows no
+                                    # skill: block and would otherwise lose its home's map and day; a newer one
+                                    # reads skill: and nothing below
   premises: house
   role: housekeeper
   called: housekeeper
