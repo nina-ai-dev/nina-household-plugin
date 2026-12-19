@@ -7,10 +7,10 @@ changed here; a difference is a re-sync. certify.sh checks nina-narratives' own 
 | Units | From | At |
 |---|---|---|
 | devices, timers, music, habits, temperament, escalate, routines, told, shared/again.llp, shared/offers.llp, taste_domain.llp, output_domain.llp, output_mood.llp | nina-narratives devices/ | 18e4d1c (the whole set, the final resync of 2026-12-16) |
-| air, comfort, scenes | nina-ha-plugin domains/ | 4c9a263 (the whole set, the final resync of 2026-12-16) |
+| air, comfort, scenes (comfort's room words below its handles mark are the studio's) | nina-household-plugin domains/ (from nina-ha-plugin 493499b on) | 83d7458 (2026-12-19: boost starts a stopped unit first, 80aab8b; home_edge) |
 | glow (her own since 2026-12-18: its host nina-live's, its light her map's) | nina-narratives devices/glow | a024a7b |
 | agenda | nina-google-plugin domains/ | a0fd64c |
-| iface/home.llp, iface/home.yaml, shared/home_world.llp, shared/live_map.llp, shared/home_map.llp | nina-household-plugin domains/ | b4d8da9 |
+| iface/home.llp, iface/home.yaml, shared/home_world.llp, shared/live_map.llp, shared/home_map.llp | nina-household-plugin domains/ | b4d8da9 (home_world.llp: 83d7458, home_edge) |
 | ontology: **a link, never a copy** (the user, 2026-12-15) to nina-narratives' ontology/ beside this checkout; where nina-core runs, nina-live reads her own and checks this image's ontology units against hers | nina-narratives ontology/ | (linked) |
 
 comfort/intent.yaml differs from nina-ha-plugin's below its `# --- handles` mark only: the studio's room words, from
