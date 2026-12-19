@@ -4,7 +4,7 @@ What she runs when the household plugin is installed: twenty members under one d
 comfort, scenes, agenda, glow, routines, told), her own (timers, music, habits, temperament, escalate) and her
 personality's (situations, commitments, attention, social, curiosity, self_model, persona).
 
-It came here from nina-office-worker on 2026-12-19, byte for byte (that plugin is now `personality`, and ships her
+It came here from nina-office-worker on 2026-12-19, byte for byte (that repository is now nina-personality-plugin, and ships her
 personality's image alone). It is still named `office`, its director `office_director`, its fixtures `office-*`, and
 its test map is a studio: those names change at a planned recertification, not before, since a renamed image is
 another image.
