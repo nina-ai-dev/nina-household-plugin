@@ -7,8 +7,8 @@ owner: person
 ports: {}                        # no semantic-world port yet (interfaces/README.md "Open"): edges only
 edges:                           # the person's words, as report events {person, id: task, var, value}; lifetime:
                                  # beat (retracted after one beat unless consumed) | consumed (kept until a rule uses it)
-  - {pred: "office_floor(channel)", args: [channel],                   when: {kind: floor},                    lifetime: beat,     note: "the floor machine opens a turn Nina may take"}
-  - {pred: "office_arrival(task,participant)", args: [id, person],         when: {kind: report, var: arrived},     lifetime: consumed, note: "a person hands Nina something to keep"}
+  - {pred: floor,                   when: {kind: floor},                    lifetime: beat,     note: "the floor machine opens a turn Nina may take"}
+  - {pred: "arrived(task)",         when: {kind: report, var: arrived},     lifetime: consumed, note: "a person hands Nina something to keep"}
   - {pred: "later(task)",           when: {kind: report, var: deferral, value: later}, lifetime: consumed}
   - {pred: "renewed(task)",         when: {kind: report, var: renewed},     lifetime: consumed, note: "the person asks again"}
   - {pred: "completion_report(task)", when: {kind: report, var: done},      lifetime: consumed, note: "the person says it is done"}

@@ -47,9 +47,11 @@ for unit in situations commitments attention social curiosity self_model persona
   diff -rq "domains/$unit" "$personality/$unit" >/dev/null || { echo "certify: domains/$unit differs from her personality's ($personality/$unit): copy it again" >&2; exit 1; }
 done
 for unit in attention_domain.llp commitments_domain.llp curiosity_domain.llp persona_domain.llp self_model_domain.llp \
-            situations_domain.llp social_domain.llp interfaces/world/conversation.llp; do
+            situations_domain.llp social_domain.llp interfaces/world/conversation.llp interfaces/world/conversation.yaml; do
   cmp -s "domains/$unit" "$personality/$unit" || { echo "certify: domains/$unit differs from her personality's ($personality/$unit): copy it again" >&2; exit 1; }
 done
+# ...and the world contract the SITL hands her cognition (contracts/: the scenarios' world_contracts)
+cmp -s contracts/conversation.yaml "$personality/interfaces/world/conversation.yaml" || { echo "certify: contracts/conversation.yaml differs from her personality's: copy it again" >&2; exit 1; }
 runs=$(mktemp -d)
 for scenario in scenarios/premises/*.yaml; do
   "$NINA_NARRATIVES/sitl/run.sh" "$PWD/$scenario" --out "$runs"
