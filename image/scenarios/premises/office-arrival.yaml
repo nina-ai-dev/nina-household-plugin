@@ -9,7 +9,7 @@
 # Everybody here is a member; nobody is the owner: an occasion's word does not depend on who.
 scenario: office-arrival
 cites: [office-worker 0.4.2]
-incarnation: office
+incarnation: household
 workspace: ../../domains
 metis_workspace: ../..
 world_contracts: ../../contracts

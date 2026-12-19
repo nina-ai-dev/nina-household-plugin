@@ -1,6 +1,6 @@
 {
  "format": "metis-sidecar/1",
- "catalog": "office_director",
+ "catalog": "household_director",
  "key": "0eb6030ff12a668e0abbb17fc2235651bf7b424f450c2d54c273a7ccf6eaae59",
  "extensions": [],
  "init": {
@@ -1044500,7 +1044500,7 @@
  ],
  "cards": [
   {
-   "name": "office_director",
+   "name": "household_director",
    "text": null,
    "relation": "served",
    "moves": [],
@@ -1044515,7 +1044515,7 @@
  "queries": [],
  "script": [
   {
-   "name": "office_director",
+   "name": "household_director",
    "relation": "served",
    "text": null,
    "clauses": [

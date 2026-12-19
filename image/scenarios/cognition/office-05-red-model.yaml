@@ -1,7 +1,7 @@
 scenario: office-05-red-model
 cites:
 - V02-C05-S2
-incarnation: office
+incarnation: household
 workspace: ../../domains
 metis_workspace: ../..
 world_contracts: ../../contracts

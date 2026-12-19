@@ -1,7 +1,7 @@
 scenario: office-06-museum
 cites:
 - V02-C06-S4
-incarnation: office
+incarnation: household
 workspace: ../../domains
 metis_workspace: ../..
 world_contracts: ../../contracts

@@ -1,7 +1,7 @@
 scenario: office-09-library
 cites:
 - V02-C09-S3
-incarnation: office
+incarnation: household
 workspace: ../../domains
 metis_workspace: ../..
 world_contracts: ../../contracts

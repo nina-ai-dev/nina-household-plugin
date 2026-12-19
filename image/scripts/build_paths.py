@@ -2,7 +2,7 @@
 in the tool, not in care).
 
 metisc writes the absolute paths it read into image.lock: the plugin's domains (/home/<person>/.../domains) and
-metis-lang's iface. The image ships (domains/build/office.image.v-<image.golden>, README 0.4.2) and the repository is
+metis-lang's iface. The image ships (domains/build/household.image.v-<image.golden>, README 0.4.2) and the repository is
 public, so certify.sh calls this after each build; a rebuild never leaves a machine's paths there. No hash in the image
 covers the lock (its members' hashes are of their own files), so the image stays image.golden's.
 
@@ -18,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-DOMAINS = "/build/office-worker/domains"     # 0.4.2's neutral names
+DOMAINS = "/build/household-plugin/domains"   # the neutral names (0.4.2 to 0.3.0: /build/office-worker/domains)
 IFACE = "/build/metis-lang/iface"
 HOME = re.compile(r"/home/|/Users/")
 REPO = Path(__file__).resolve().parent.parent

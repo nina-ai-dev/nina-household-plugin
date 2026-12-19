@@ -1,7 +1,7 @@
 scenario: office-10-edition
 cites:
 - V02-C10-S2
-incarnation: office
+incarnation: household
 workspace: ../../domains
 metis_workspace: ../..
 world_contracts: ../../contracts

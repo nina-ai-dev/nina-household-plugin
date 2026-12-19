@@ -1,7 +1,7 @@
 scenario: office-12-unplanned
 cites:
 - V02-C12-S5
-incarnation: office
+incarnation: household
 workspace: ../../domains
 metis_workspace: ../..
 world_contracts: ../../contracts

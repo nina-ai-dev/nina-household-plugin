@@ -14,10 +14,10 @@ import build_paths  # noqa: E402
 
 
 def lock_as_metisc_writes_it(domains, iface):
-    """The shape of metisc's image.lock (office.image.v-f204ed9fc1db's): members with their path and includes, each
+    """The shape of metisc's image.lock (household.image.v-f204ed9fc1db's): members with their path and includes, each
     include in a place, and the places themselves."""
-    return json.dumps({"members": [{"name": "office_director",
-                                    "source": {"place": "dir", "path": "%s/office_director" % domains},
+    return json.dumps({"members": [{"name": "household_director",
+                                    "source": {"place": "dir", "path": "%s/household_director" % domains},
                                     "includes": [{"name": "iface/director_domain.llp", "place": "std",
                                                   "path": "%s/director_domain.llp" % iface},
                                                  {"name": "../shared/home_map.llp", "place": "root",
@@ -30,9 +30,9 @@ class NeutralLock(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name) / "home" / "someone" / "src"     # a machine's own folder, as on a laptop
-        self.domains = root / "nina-office-worker" / "domains"
+        self.domains = root / "nina-household-plugin" / "image" / "domains"
         self.iface = root / "packages" / "metis-lang" / "iface"
-        self.lock = self.domains / "build" / "office.image.v-0123456789ab" / "image.lock"
+        self.lock = self.domains / "build" / "household.image.v-0123456789ab" / "image.lock"
         self.lock.parent.mkdir(parents=True)
         self.lock.write_text(lock_as_metisc_writes_it(self.domains, self.iface))
 
@@ -44,11 +44,11 @@ class NeutralLock(unittest.TestCase):
         text = self.lock.read_text()
         self.assertNotIn(self.tmp.name, text)
         self.assertEqual(build_paths.carrying([self.lock]), [])
-        self.assertIn('"/build/office-worker/domains/office_director"', text)
+        self.assertIn('"/build/household-plugin/domains/household_director"', text)
         self.assertIn('"/build/metis-lang/iface/director_domain.llp"', text)
-        self.assertEqual(json.loads(text)["places"], {"root": "/build/office-worker/domains",
+        self.assertEqual(json.loads(text)["places"], {"root": "/build/household-plugin/domains",
                                                       "std": "/build/metis-lang/iface",
-                                                      "home": "/build/office-worker/domains"})
+                                                      "home": "/build/household-plugin/domains"})
 
     def test_control_a_lock_left_as_built_is_found(self):
         self.assertEqual(len(build_paths.carrying([self.lock])), 1)
@@ -72,7 +72,7 @@ class NeutralLock(unittest.TestCase):
         other = Path(self.tmp.name) / "home" / "someone" / "elsewhere" / "domains"
         self.lock.write_text(lock_as_metisc_writes_it(other, self.iface))
         self.assertEqual(build_paths.neutral(self.domains), [])
-        self.assertIn('"/build/office-worker/domains/office_director"', self.lock.read_text())
+        self.assertIn('"/build/household-plugin/domains/household_director"', self.lock.read_text())
 
     def test_a_neutral_lock_stays_as_it_is(self):
         build_paths.neutral(self.domains)
@@ -82,7 +82,7 @@ class NeutralLock(unittest.TestCase):
 
     def test_check_with_no_files_checks_the_tracked_build(self):
         repo = Path(self.tmp.name) / "repo"
-        lock = repo / "domains" / "build" / "office.image.v-0123456789ab" / "image.lock"
+        lock = repo / "domains" / "build" / "household.image.v-0123456789ab" / "image.lock"
         lock.parent.mkdir(parents=True)
         git = lambda *a: subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True)
         git("init", "-q")
@@ -101,7 +101,7 @@ class NeutralLock(unittest.TestCase):
             build_paths.tracked = old
 
     def test_ci_finds_a_mac_home_too(self):
-        f = Path(self.tmp.name) / "office.build"
+        f = Path(self.tmp.name) / "household.build"
         f.write_text("member x /Users/someone/nina/domains/x\n")
         self.assertEqual(len(build_paths.carrying([f])), 1)
         f.write_text("member x 0123abcd\n")

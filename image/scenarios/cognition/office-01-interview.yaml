@@ -1,7 +1,7 @@
 scenario: office-01-interview
 cites:
 - V02-C01-S1
-incarnation: office
+incarnation: household
 workspace: ../../domains
 metis_workspace: ../..
 world_contracts: ../../contracts

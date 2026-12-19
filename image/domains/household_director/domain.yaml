@@ -1,0 +1,7 @@
+program: household_director.llp
+display: Household director
+line: Routes reminder proposals, research offers and utterance receipts.
+voice: line
+clock: {beats: 1}
+host: nina_world.host:household_director   # the runtime's world host (interfaces/README.md)
+world: {in: [], out: [consented]}

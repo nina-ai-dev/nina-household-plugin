@@ -1,8 +1,9 @@
-catalog office_director 1.
+catalog household_director 1.
 stages (act settle remedies price_remedies).
 include "iface/director_domain.llp".
 include "../capacity.llp".
 include "ontology/ontology.llp".   % hers, never a copy: domains/ontology links nina-narratives' (beside this checkout); nina-live builds with METIS_HOME at her own (the user, 2026-12-15)
+% office_consent: her ontology's name (agency.llp), every lasting deed asked first; renamed there with her core image
 #init office_consent 1
 type kind {ask_devices ask_air ask_comfort ask_scenes ask_timers ask_agenda ask_music ask_habits ask_glow ask_temperament ask_escalate ask_routines ask_told reminder_offer uttered topic_offer}.
 planner(attention).
@@ -25,7 +26,7 @@ specialist(temperament).
 specialist(escalate).
 specialist(routines).
 specialist(told).
-% the home under the office (the maintainer, 2026-12-09: Office Worker on top of Home): the person's goal to a card
+% the home's cards (until 2026-12-19 the office's director, the home under it): the person's goal to a card
 % arrives as its ask_<pkg> kind (iface/home.llp); the home's skills are the home's own packages, as in a house.
 handles(devices, ask_devices).
 handles(air, ask_air).

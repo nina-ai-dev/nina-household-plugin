@@ -1,7 +1,7 @@
 scenario: office-03-lunch
 cites:
 - V02-C03-S2
-incarnation: office
+incarnation: household
 workspace: ../../domains
 metis_workspace: ../..
 world_contracts: ../../contracts

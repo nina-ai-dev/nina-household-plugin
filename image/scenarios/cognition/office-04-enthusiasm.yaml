@@ -1,7 +1,7 @@
 scenario: office-04-enthusiasm
 cites:
 - V02-C04-S2
-incarnation: office
+incarnation: household
 workspace: ../../domains
 metis_workspace: ../..
 world_contracts: ../../contracts

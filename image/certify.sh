@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# certify.sh: the Office Worker's certification: the persona's units it reuses checked byte-equal with nina-narratives',
+# certify.sh: the household image's certification: the persona's units it reuses checked byte-equal with nina-narratives',
 # its image built and compared with image.golden, Volume II's twelve chapter fixtures through nina-narratives' SITL
 # (NINA_NARRATIVES: its checkout; METISC: the pinned compiler), then the premises' own scenarios (scenarios/premises:
 # the radio, each utterance with the card it must reach; arrival, each occasion with what her rules say).
 set -euo pipefail
 cd "$(dirname "$0")"
 : "${METISC:?set the pinned compiler}" "${NINA_NARRATIVES:?set the SITL checkout}"
-# The home's units, reused (composition has no inheritance: the office sits on top of the home, whose packages are
+# The home's units, reused (composition has no inheritance: the household's image sits on top of the home, whose packages are
 # included as they are; domains/SOURCES.md says where each comes from). Kept as copies, since the plugin is installed
 # alone; never changed here: a difference is a re-sync. Checked here: nina-narratives' own (the providers' packages are
 # links to sibling checkouts there, absent in CI).
@@ -32,12 +32,12 @@ step="$NINA_NARRATIVES/sitl/semworld-step"
 [ -x "$step/semworld-step" ] || (cd "$step" && go build -o semworld-step .)   # the world fold the SITL runs
 report=$(cd domains && METIS_HOME="$PWD" "$METISC" build .)
 # image.golden: one line for each nina-core it is certified with ("<hash> nina-core …"); this build is one of them
-grep -Fx -f <(grep -v '^#' domains/image.golden | awk 'NF {print "image office v-" $1}') <<<"$report"
+grep -Fx -f <(grep -v '^#' domains/image.golden | awk 'NF {print "image household v-" $1}') <<<"$report"
 # ...and it is the image this plugin ships (git-tracked under domains/build, the only one): where nina-core runs there is
 # no compiler, and a golden line for a build that is not shipped certifies nothing (08e9e9b: the line, not the image)
-built=$(grep -o 'image office v-[0-9a-f]*' <<<"$report" | sed 's/image office v-//')
-shipped=$(git ls-files domains/build | sed -n 's#^domains/build/office\.image\.v-\([0-9a-f]*\)/.*#\1#p' | sort -u)
-[ "$shipped" = "$built" ] || { echo "certify: built office.image.v-$built, but this plugin ships '${shipped:-none}': git add domains/build/office.image.v-$built (and its .gitignore line), git rm the other" >&2; exit 1; }
+built=$(grep -o 'image household v-[0-9a-f]*' <<<"$report" | sed 's/image household v-//')
+shipped=$(git ls-files domains/build | sed -n 's#^domains/build/household\.image\.v-\([0-9a-f]*\)/.*#\1#p' | sort -u)
+[ "$shipped" = "$built" ] || { echo "certify: built household.image.v-$built, but this plugin ships '${shipped:-none}': git add domains/build/household.image.v-$built (and its .gitignore line), git rm the other" >&2; exit 1; }
 fixtures=(scenarios/cognition/office-*.yaml)
 test "${#fixtures[@]}" -eq 12
 for fixture in "${fixtures[@]}"; do

@@ -1,7 +1,7 @@
 {
   "format": "metis-image/1",
-  "name": "office",
-  "composition_key": "869b8b192f03c72a0ebe0efba193fce336b9b420f975aaf98efc3097bf2bd3e2",
+  "name": "household",
+  "composition_key": "188b255849b12fe513f4b701e83c7162750c37a65f7df41dfb8624a96ea27939",
   "toolchain": {
     "metisc": "metisc",
     "spec": [15, 16, 17]
@@ -22,20 +22,20 @@
   },
   "planner": "attention",
   "director": {
-    "name": "office_director",
+    "name": "household_director",
     "generated": false,
     "facts": ["specialist(devices).", "specialist(air).", "specialist(comfort).", "specialist(scenes).", "specialist(timers).", "specialist(agenda).", "specialist(music).", "specialist(habits).", "specialist(glow).", "specialist(temperament).", "specialist(escalate).", "specialist(routines).", "specialist(told).", "specialist(situations).", "specialist(commitments).", "specialist(social).", "specialist(curiosity).", "specialist(self_model).", "specialist(persona).", "planner(attention).", "handles(devices, ask_devices).", "handles(air, ask_air).", "handles(comfort, ask_comfort).", "handles(scenes, ask_scenes).", "handles(timers, ask_timers).", "handles(agenda, ask_agenda).", "handles(music, ask_music).", "handles(habits, ask_habits).", "handles(glow, ask_glow).", "handles(temperament, ask_temperament).", "handles(escalate, ask_escalate).", "handles(routines, ask_routines).", "handles(told, ask_told).", "handles(commitments, uttered).", "handles(attention, reminder_offer).", "handles(attention, topic_offer)."],
     "kinds": ["ask_agenda", "ask_air", "ask_comfort", "ask_devices", "ask_escalate", "ask_glow", "ask_habits", "ask_music", "ask_routines", "ask_scenes", "ask_temperament", "ask_timers", "ask_told", "reminder_offer", "topic_offer", "uttered"]
   },
   "members": [
     {
-      "name": "office_director",
+      "name": "household_director",
       "role": "direct",
-      "bundle": "members/office_director",
-      "bundle_key": "c19295d658a2",
+      "bundle": "members/household_director",
+      "bundle_key": "ba01b0074ff7",
       "wire_key": "0eb6030ff12a668e0abbb17fc2235651bf7b424f450c2d54c273a7ccf6eaae59",
-      "source_key": "154a7f9d23f75c12b06c3d3dbb7432dd1256f991c41a0e407ee7ab186eb5250b",
-      "program": "office_director.llp",
+      "source_key": "2ceb21cbbf9bb0dfd23e342069044a1c2cf3da7ac98c5ade9fa97785402a3f51",
+      "program": "household_director.llp",
       "generated": false,
       "host": null,
       "clock": {
@@ -44,7 +44,7 @@
       "response_turns": 2,
       "shared": {},
       "status": {},
-      "display": "Office director",
+      "display": "Household director",
       "line": "Routes reminder proposals, research offers and utterance receipts.",
       "voice": "line"
     },

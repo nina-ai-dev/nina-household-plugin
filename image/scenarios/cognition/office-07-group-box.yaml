@@ -1,7 +1,7 @@
 scenario: office-07-group-box
 cites:
 - V02-C07-S1
-incarnation: office
+incarnation: household
 workspace: ../../domains
 metis_workspace: ../..
 world_contracts: ../../contracts

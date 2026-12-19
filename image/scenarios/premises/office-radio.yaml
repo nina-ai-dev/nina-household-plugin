@@ -8,7 +8,7 @@
 # nina-live's catalog/world/gen_map.py).
 scenario: office-radio
 cites: [office-worker 0.4.0]
-incarnation: office
+incarnation: household
 workspace: ../../domains
 metis_workspace: ../..
 world_contracts: ../../contracts
@@ -38,7 +38,7 @@ cards:    # what each utterance reached (certify.sh): its member and command ato
 monitors:
   - id: radio-begins
     scene: office-radio
-    member: office_director
+    member: household_director
     words: "A member of the studio's community may begin the radio."
     decides: {deed: begin, class: music, want: [go]}
   - id: radio-plays
