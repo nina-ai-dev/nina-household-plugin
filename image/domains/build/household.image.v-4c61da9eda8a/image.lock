@@ -1,14 +1,14 @@
 {
   "members": {
     "household_director": {
-      "bundle": "218268499154",
-      "source": "5f9bec4d182b3aeb035625ee0574b5cabc54224692b50a6f8f33cc0a0cab1519",
+      "bundle": "6f9fe533816f",
+      "source": "d0fe0964e01aa0b2d7efd5f85e8a9b937dafeefb48621d12720cb83eb5397738",
       "host": "manifest",
       "dir": {
         "place": "dir",
         "path": "/build/household-plugin/domains/household_director"
       },
-      "program": "0eb6030ff12a668e0abbb17fc2235651bf7b424f450c2d54c273a7ccf6eaae59",
+      "program": "b9f1be27a305ff975a77d0057623cbf60a11481471d75d401afdf918aea3e8fa",
       "includes": [
         {
           "name": "iface/director_domain.llp",
@@ -44,7 +44,7 @@
           "name": "classes/facts.llp",
           "place": "dir",
           "path": "/build/household-plugin/domains/ontology/classes/facts.llp",
-          "key": "bc7e90e6537878260a9c28124fcc0c6df77ebd7421262a42a3e1b2b22c15b2ba"
+          "key": "c5b1b5e521d44799fa9c1ed83a49433ddba5978630b44982f65c1f43d62b6d36"
         },
         {
           "name": "behavior/qualities/qualities.llp",
@@ -80,7 +80,7 @@
           "name": "behavior/activity/facts.llp",
           "place": "dir",
           "path": "/build/household-plugin/domains/ontology/behavior/activity/facts.llp",
-          "key": "77bae6792d2932d7a5a35c0f97cc36353321ded31a3b47bc0f8ea9fa33d3b8ac"
+          "key": "ca8e9c255eb4fbcb957da5344984e1e3c1870a0211f1018693086f6390cdd389"
         },
         {
           "name": "behavior/influence/influence.llp",
@@ -1119,5 +1119,5 @@
     "std": "/build/metis-lang/iface",
     "home": "/build/household-plugin/domains"
   },
-  "image": "42e700f54fa34ae16348d748f5216f467714cee389b175843928c7690b488346"
+  "image": "4c61da9eda8a2f82c666cfe4a82b377e3f961de4cc06ca8e18f090e9b612c316"
 }

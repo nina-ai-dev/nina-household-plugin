@@ -1,7 +1,7 @@
 {
   "format": "metis-image/1",
   "name": "household",
-  "composition_key": "d90c956a88795029ca77a2df627418199a170ddcb5b99247b680a9095ecfcd20",
+  "composition_key": "71b7e93b077333816b0fb5bb5634cd5c3d0a43a080444f10eda22c0f7b0848f4",
   "toolchain": {
     "metisc": "metisc",
     "spec": [15, 16, 17]
@@ -32,9 +32,9 @@
       "name": "household_director",
       "role": "direct",
       "bundle": "members/household_director",
-      "bundle_key": "218268499154",
-      "wire_key": "0eb6030ff12a668e0abbb17fc2235651bf7b424f450c2d54c273a7ccf6eaae59",
-      "source_key": "5f9bec4d182b3aeb035625ee0574b5cabc54224692b50a6f8f33cc0a0cab1519",
+      "bundle_key": "6f9fe533816f",
+      "wire_key": "b9f1be27a305ff975a77d0057623cbf60a11481471d75d401afdf918aea3e8fa",
+      "source_key": "d0fe0964e01aa0b2d7efd5f85e8a9b937dafeefb48621d12720cb83eb5397738",
       "program": "household_director.llp",
       "generated": false,
       "host": null,
